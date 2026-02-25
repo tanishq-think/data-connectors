@@ -14,8 +14,9 @@ func SetupRoutes(router *gin.Engine) {
 		// Student routes
 		students := api.Group("/students")
 		{
-			students.POST("", handlers.AddStudent)    // POST /api/students
-			students.GET("", handlers.GetStudents)   // GET /api/students
+			students.POST("", handlers.AddStudent)          // POST /api/students
+			students.GET("", handlers.GetStudents)          // GET /api/students
+			students.DELETE("/:id", handlers.DeleteStudent) //DELETE /api/students
 		}
 	}
 
